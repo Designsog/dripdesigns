@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; }
+        .clock { display: flex; gap: 2rem; }
+        .timezone { padding: 1rem; border: 1px solid #ccc; border-radius: 5px; background: #fff; text-align: center; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); }
+        h2 { margin: 0; font-size: 1.5rem; }
+        p { font-size: 2rem; margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="clock" id="clocks"></div>
+    <script>
+        const timeZones = [
+            { name: 'UTC', offset: 0 },
+            { name: 'New York (EST)', offset: -5 },
+            { name: 'London (GMT)', offset: 0 },
+            { name: 'Tokyo (JST)', offset: 9 },
+            { name: 'Sydney (AEST)', offset: 11 },
+        ];
+
+        function updateClocks() {
+            const currentDate = new Date();
+            const clocksContainer = document.getElementById('clocks');
+            clocksContainer.innerHTML = '';
+
+            timeZones.forEach(zone => {
+                const localTime = new Date(currentDate.getTime() + (zone.offset * 60 * 60 * 1000));
+                const timeString = localTime.toISOString().replace(/T/, ' ').substr(0, 19);
+                clocksContainer.innerHTML += `<div class='timezone'><h2>${zone.name}</h2><p>${timeString}</p></div>`;
+            });
+        }
+
+        setInterval(updateClocks, 1000);
+        updateClocks();
+    </script>
+</body>
+</html>
